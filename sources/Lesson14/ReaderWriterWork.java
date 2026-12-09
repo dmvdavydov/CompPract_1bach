@@ -11,9 +11,13 @@ public class ReaderWriterWork {
         Path pathTo = Path.of("text_copy.txt");
 
         /* Чтение */
+        System.out.println("\n \t");
 
         System.out.println("\nСпособ 1!");
         String text = Files.readString(path, StandardCharsets.UTF_8);
+        text.length();
+        text.isBlank(); // == "    \t"
+        text.isEmpty(); // == ""
         System.out.println(text);
 
         System.out.println("\nСпособ 2!");
@@ -34,12 +38,13 @@ public class ReaderWriterWork {
         Files.writeString(pathTo, text);
         
         System.out.println("\nСпособ 2!");
+        // Files.write(pathTo, text2, StandardCharsets.UTF_8, StandardOpenOption.APPEND);
         Files.write(pathTo, text2, StandardCharsets.UTF_8);
 
         System.out.println("\nСпособ 3!");
         try (BufferedWriter bw = Files.newBufferedWriter(pathTo)) {
             for (int i = 0; i < text2.size(); i++) {
-                bw.write(text2.get(i));
+                bw.write(text2.get(i).length() + " " + text2.get(i));
                 bw.newLine();
                 // или bw.write("\n");
             }
